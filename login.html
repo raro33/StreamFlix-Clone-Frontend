@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamFlix - Acessar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-container">
+    <img src="assets/logo.png" alt="StreamFlix Logo" class="login-logo">
+    
+    <form id="login-form" class="login-form">
+        <h1>Acessar</h1>
+        <div class="input-group">
+            <input type="text" id="access-key" placeholder="Insira sua Chave de Acesso" required>
+        </div>
+        <button type="submit" class="btn-primary">ACESSAR</button>
+        <p id="error-message" style="margin-top: 15px; display: none; color: var(--danger-color);">Chave de acesso inválida.</p>
+        <p style="color: #aaa; margin-top: 20px; font-size: 0.9em; text-align: center;">
+            Se for um administrador, acesse a URL secreta para login.
+        </p>
+    </form>
+
+    <form id="admin-login-form" class="admin-login-form" style="display: none;">
+        <h1>Login Admin</h1>
+        <div class="input-group">
+            <input type="password" id="admin-password" placeholder="Senha do Administrador" required>
+        </div>
+        <button type="submit" class="btn-primary">ENTRAR</button>
+        <p id="admin-error-message" style="margin-top: 15px; display: none; color: var(--danger-color);">Senha incorreta.</p>
+    </form>
+
+    <script src="database.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamFlix - Painel Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-container">
+
+    <header id="navbar">
+        <div class="logo">
+            <img src="assets/logo.png" alt="StreamFlix Logo">
+        </div>
+        <nav class="nav-links">
+            <a href="index.html">Sair do Admin</a>
+        </nav>
+        <div class="user-actions">
+            <span class="profile-name-nav">Admin</span>
+            <button id="btn-logout" class="btn-logout">Sair</button>
+        </div>
+    </header>
+
+    <div class="admin-header">
+        <h1>Painel de Administração de Conteúdo</h1>
+    </div>
+
+    <main class="content-container">
+
+        <section class="admin-section">
+            <h2 id="form-title">Adicionar/Editar Conteúdo</h2>
+            <form id="add-content-form">
+                <input type="hidden" id="content-id">
+                
+                <div class="input-group">
+                    <label for="content-type">Tipo</label>
+                    <select id="content-type" required>
+                        <option value="filme">Filme</option>
+                        <option value="serie">Série</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="content-category">Categoria</label>
+                    <input type="text" id="content-category" placeholder="Novidades, Séries em Destaque, etc" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="content-title">Título</label>
+                    <input type="text" id="content-title" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="content-capa">URL da Capa (assets/...)</label>
+                    <input type="text" id="content-capa" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="content-trailer-url">ID do YouTube (Trailer/Primeiro EP)</label>
+                    <input type="text" id="content-trailer-url" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="content-elenco">Elenco</label>
+                    <input type="text" id="content-elenco" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="content-ano">Ano</label>
+                    <input type="number" id="content-ano" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="content-classificacao">Classificação Indicativa (+)</label>
+                    <input type="number" id="content-classificacao" required>
+                </div>
+                
+                <div class="input-group checkbox-group">
+                    <input type="checkbox" id="content-is-hero">
+                    <label for="content-is-hero">Destaque Principal (Hero)</label>
+                </div>
+
+                <div class="input-group" style="grid-column: span 3;">
+                    <label for="content-sinopse">Sinopse</label>
+                    <textarea id="content-sinopse" required></textarea>
+                </div>
+                
+                <button type="submit" id="btn-submit-content" class="btn-primary" style="grid-column: span 3;">Adicionar Conteúdo</button>
+            </form>
+
+            <div id="admin-episode-section" style="margin-top: 30px; border-top: 1px solid var(--secondary-color); padding-top: 20px; display: none;">
+                <h3>Gerenciar Episódios</h3>
+                <form id="add-episode-form" style="display: flex; gap: 10px; margin-bottom: 20px;">
+                    <input type="number" id="episode-number" placeholder="EP #" style="width: 80px;" required>
+                    <input type="text" id="episode-title" placeholder="Título do Episódio" style="flex-grow: 1;" required>
+                    <input type="text" id="episode-video-id" placeholder="ID YouTube" style="width: 150px;" required>
+                    <button type="submit" class="admin-button btn-blue">Adicionar EP</button>
+                </form>
+                <ul id="modal-episode-list"></ul>
+            </div>
+            
+        </section>
+
+        <section class="admin-section">
+            <h2>Conteúdos Atuais</h2>
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Tipo</th>
+                        <th>Título</th>
+                        <th>Categoria</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="content-table-body">
+                    </tbody>
+            </table>
+        </section>
+
+        <section class="admin-section">
+            <h2>Chaves de Acesso</h2>
+            <div id="add-key-form" style="margin-bottom: 20px;">
+                <button type="button" id="btn-generate-key" class="admin-button btn-blue">Gerar Nova Chave</button>
+            </div>
+            <ul id="key-list" style="margin-top: 20px;">
+                </ul>
+        </section>
+
+    </main>
+
+    <script src="database.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
